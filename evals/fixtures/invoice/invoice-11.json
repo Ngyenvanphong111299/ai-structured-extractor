@@ -1,0 +1,33 @@
+{
+  "id": "invoice-11",
+  "schemaId": "invoice",
+  "difficulty": "medium",
+  "input": "Invoice No. INV-7011\nVendor: Riverbend Labels Inc. (accounts@riverbend-demo.example)\nIssued: 12/12/2024\nPayment due: 2024-12-26\nBill to Harbor Goods LLC\nUSD\n\n- Corrugated mailers x4 @ 21.00 = 85.11\n- Void fill bags x4 @ 9.50 = 38.00\n\nSub-total 122.00\nVAT 9.76\nGrand total 131.76\n",
+  "expected": {
+    "invoiceNumber": "INV-7011",
+    "invoiceDate": "2024-12-12",
+    "dueDate": "2024-12-26",
+    "vendorName": "Riverbend Labels Inc.",
+    "vendorEmail": "accounts@riverbend-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Corrugated mailers",
+        "quantity": 4,
+        "unitPrice": 21,
+        "amount": 84
+      },
+      {
+        "description": "Void fill bags",
+        "quantity": 4,
+        "unitPrice": 9.5,
+        "amount": 38
+      }
+    ],
+    "subtotal": 122,
+    "tax": 9.76,
+    "total": 131.76
+  },
+  "notes": "Input has intentional wrong line amount; post-process should recompute."
+}

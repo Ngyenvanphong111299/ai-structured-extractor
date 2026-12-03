@@ -1,0 +1,32 @@
+{
+  "id": "invoice-01",
+  "schemaId": "invoice",
+  "difficulty": "easy",
+  "input": "INVOICE INV-7001\nFrom: Lumen Packaging LLC\nVendor email: ar@lumen-pack-demo.example\nBill to: Harbor Goods LLC\nInvoice date: 2024-02-02\nDue date: 2024-02-16\nCurrency: USD\n\nDescription | Qty | Unit | Amount\nCorrugated mailers | 2 | 11.00 | 22.00\nVoid fill bags | 3 | 6.50 | 19.50\n\nSubtotal: $41.50\nTax: $3.32\nTotal due: $44.82\n",
+  "expected": {
+    "invoiceNumber": "INV-7001",
+    "invoiceDate": "2024-02-02",
+    "dueDate": "2024-02-16",
+    "vendorName": "Lumen Packaging LLC",
+    "vendorEmail": "ar@lumen-pack-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Corrugated mailers",
+        "quantity": 2,
+        "unitPrice": 11,
+        "amount": 22
+      },
+      {
+        "description": "Void fill bags",
+        "quantity": 3,
+        "unitPrice": 6.5,
+        "amount": 19.5
+      }
+    ],
+    "subtotal": 41.5,
+    "tax": 3.32,
+    "total": 44.82
+  }
+}

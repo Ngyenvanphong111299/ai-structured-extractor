@@ -1,0 +1,27 @@
+{
+  "id": "order-email-04",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10004\n\nCustomer: Elena Rossi <elena.r@pine-market-demo.example>\nOrder date: 2024-05-05\nShip to: 104 Demo Street, Suite 4, Portland, OR 97204\nCurrency: USD\n\n- SKU-TEE-41 | Organic Tee White | qty 6 | $22.00\n- SKU-WOOL-22 | Merino Crew Socks | qty 2 | $6.50\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10004",
+    "orderDate": "2024-05-05",
+    "customerName": "Elena Rossi",
+    "customerEmail": "elena.r@pine-market-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 6,
+        "unitPrice": 22
+      },
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 2,
+        "unitPrice": 6.5
+      }
+    ]
+  }
+}

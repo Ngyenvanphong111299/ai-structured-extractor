@@ -1,0 +1,27 @@
+{
+  "id": "order-email-18",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10018 for Theo Nguyen (theo.n@cascade-shop-demo.example)\nordered on 19/07/2024 ship -> 318 Pine Ave #18 Austin TX 78708\n\nSKU-WOOL-22 Merino Crew Socks qty:5 price 6.5 dollars\nand also SKU-BAG-03 / Canvas Tote Navy quantity 1\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10018",
+    "orderDate": "2024-07-19",
+    "customerName": "Theo Nguyen",
+    "customerEmail": "theo.n@cascade-shop-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 5,
+        "unitPrice": 6.5
+      },
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 1,
+        "unitPrice": 24
+      }
+    ]
+  }
+}

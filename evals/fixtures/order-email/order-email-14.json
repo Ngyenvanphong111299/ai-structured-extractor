@@ -1,0 +1,27 @@
+{
+  "id": "order-email-14",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Elena Rossi\nEmail: elena.r@pine-market-demo.example\nPO number PO-10014\nDated 03/15/2024\nDeliver to 214 Harbor Rd, Seattle WA\n\nItems:\n* SKU-BAG-03 Canvas Tote Navy x6 @ 24\n* SKU-TEE-41 Organic Tee White x3 @ 22\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10014",
+    "orderDate": "2024-03-15",
+    "customerName": "Elena Rossi",
+    "customerEmail": "elena.r@pine-market-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 6,
+        "unitPrice": 24
+      },
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 3,
+        "unitPrice": 22
+      }
+    ]
+  }
+}

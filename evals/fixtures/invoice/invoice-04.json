@@ -1,0 +1,32 @@
+{
+  "id": "invoice-04",
+  "schemaId": "invoice",
+  "difficulty": "easy",
+  "input": "INVOICE INV-7004\nFrom: Cedar Supply Co.\nVendor email: billing@cedar-supply-demo.example\nBill to: Harbor Goods LLC\nInvoice date: 2024-05-05\nDue date: 2024-05-19\nCurrency: USD\n\nDescription | Qty | Unit | Amount\nWarehouse labels | 1 | 14.00 | 14.00\nPacking tape (case) | 3 | 9.50 | 28.50\n\nSubtotal: $42.50\nTax: $3.40\nTotal due: $45.90\n",
+  "expected": {
+    "invoiceNumber": "INV-7004",
+    "invoiceDate": "2024-05-05",
+    "dueDate": "2024-05-19",
+    "vendorName": "Cedar Supply Co.",
+    "vendorEmail": "billing@cedar-supply-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Warehouse labels",
+        "quantity": 1,
+        "unitPrice": 14,
+        "amount": 14
+      },
+      {
+        "description": "Packing tape (case)",
+        "quantity": 3,
+        "unitPrice": 9.5,
+        "amount": 28.5
+      }
+    ],
+    "subtotal": 42.5,
+    "tax": 3.4,
+    "total": 45.9
+  }
+}

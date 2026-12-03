@@ -1,0 +1,20 @@
+{
+  "id": "product-row-16",
+  "schemaId": "product-row",
+  "difficulty": "hard",
+  "input": "sku: SKU-LMP-03\ntitle: Desk Lamp Brass\nprice: $33.99 USD\nstock: 68\ncategory: Lighting\nbrand: Lumen Home\ntags: bestseller | gift\nactive: false\n",
+  "expected": {
+    "sku": "SKU-LMP-03",
+    "title": "Desk Lamp Brass",
+    "price": 33.99,
+    "currency": "USD",
+    "stock": 68,
+    "category": "Lighting",
+    "brand": "Lumen Home",
+    "tags": [
+      "bestseller",
+      "gift"
+    ],
+    "active": false
+  }
+}

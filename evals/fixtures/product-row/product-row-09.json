@@ -1,0 +1,19 @@
+{
+  "id": "product-row-09",
+  "schemaId": "product-row",
+  "difficulty": "medium",
+  "input": "SKU,Product Name,Unit Price,CCY,On Hand,Category,Brand,Keywords,Status\nSKU-BAG-03,\"Canvas Tote Navy\",\"$23.49\",$,47,Bags,Trailform,\"new\",yes\n",
+  "expected": {
+    "sku": "SKU-BAG-03",
+    "title": "Canvas Tote Navy",
+    "price": 23.49,
+    "currency": "USD",
+    "stock": 47,
+    "category": "Bags",
+    "brand": "Trailform",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

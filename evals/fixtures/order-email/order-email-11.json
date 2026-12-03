@@ -1,0 +1,27 @@
+{
+  "id": "order-email-11",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Jonah Blake\nEmail: j.blake@harbor-goods-demo.example\nPO number PO-10011\nDated 12/12/2024\nDeliver to 211 Harbor Rd, Seattle WA\n\nItems:\n* SKU-BOT-07 Steel Bottle 750ml x3 @ 29.5\n* SKU-CAP-09 Trail Cap Olive x3 @ 18\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10011",
+    "orderDate": "2024-12-12",
+    "customerName": "Jonah Blake",
+    "customerEmail": "j.blake@harbor-goods-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 3,
+        "unitPrice": 29.5
+      },
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 3,
+        "unitPrice": 18
+      }
+    ]
+  }
+}

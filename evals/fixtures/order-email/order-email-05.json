@@ -1,0 +1,27 @@
+{
+  "id": "order-email-05",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10005\n\nCustomer: Mira Chen <mira.chen@northwind-demo.example>\nOrder date: 2024-06-06\nShip to: 105 Demo Street, Suite 5, Portland, OR 97205\nCurrency: USD\n\n- SKU-BOT-07 | Steel Bottle 750ml | qty 2 | $29.50\n- SKU-CAP-09 | Trail Cap Olive | qty 3 | $18.00\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10005",
+    "orderDate": "2024-06-06",
+    "customerName": "Mira Chen",
+    "customerEmail": "mira.chen@northwind-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 2,
+        "unitPrice": 29.5
+      },
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 3,
+        "unitPrice": 18
+      }
+    ]
+  }
+}

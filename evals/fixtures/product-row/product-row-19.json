@@ -1,0 +1,19 @@
+{
+  "id": "product-row-19",
+  "schemaId": "product-row",
+  "difficulty": "hard",
+  "input": "sku: SKU-BAG-03\ntitle: Canvas Tote Navy\nprice: $38.49 USD\nstock: 77\ncategory: Bags\nbrand: Trailform\ntags: new\nactive: active\n",
+  "expected": {
+    "sku": "SKU-BAG-03",
+    "title": "Canvas Tote Navy",
+    "price": 38.49,
+    "currency": "USD",
+    "stock": 77,
+    "category": "Bags",
+    "brand": "Trailform",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

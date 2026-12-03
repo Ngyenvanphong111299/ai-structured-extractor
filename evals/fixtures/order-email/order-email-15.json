@@ -1,0 +1,27 @@
+{
+  "id": "order-email-15",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10015 for Mira Chen (mira.chen@northwind-demo.example)\nordered on 16/04/2024 ship -> 315 Pine Ave #15 Austin TX 78705\n\nSKU-MUG-12 Stoneware Mug 12oz qty:2 price 14.99 dollars\nand also SKU-BOT-07 / Steel Bottle 750ml quantity 1\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10015",
+    "orderDate": "2024-04-16",
+    "customerName": "Mira Chen",
+    "customerEmail": "mira.chen@northwind-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 2,
+        "unitPrice": 14.99
+      },
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 1,
+        "unitPrice": 29.5
+      }
+    ]
+  }
+}

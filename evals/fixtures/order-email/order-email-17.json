@@ -1,0 +1,27 @@
+{
+  "id": "order-email-17",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10017 for Asha Patel (asha.p@lumen-retail-demo.example)\nordered on 18/06/2024 ship -> 317 Pine Ave #17 Austin TX 78707\n\nSKU-BOT-07 Steel Bottle 750ml qty:4 price 29.5 dollars\nand also SKU-CAP-09 / Trail Cap Olive quantity 3\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10017",
+    "orderDate": "2024-06-18",
+    "customerName": "Asha Patel",
+    "customerEmail": "asha.p@lumen-retail-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 4,
+        "unitPrice": 29.5
+      },
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 3,
+        "unitPrice": 18
+      }
+    ]
+  }
+}

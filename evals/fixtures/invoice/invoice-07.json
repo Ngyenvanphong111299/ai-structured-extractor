@@ -1,0 +1,32 @@
+{
+  "id": "invoice-07",
+  "schemaId": "invoice",
+  "difficulty": "easy",
+  "input": "INVOICE INV-7007\nFrom: Riverbend Labels Inc.\nVendor email: accounts@riverbend-demo.example\nBill to: Harbor Goods LLC\nInvoice date: 2024-08-08\nDue date: 2024-08-22\nCurrency: USD\n\nDescription | Qty | Unit | Amount\nCorrugated mailers | 4 | 17.00 | 68.00\nVoid fill bags | 3 | 5.50 | 16.50\n\nSubtotal: $84.50\nTax: $6.76\nTotal due: $91.26\n",
+  "expected": {
+    "invoiceNumber": "INV-7007",
+    "invoiceDate": "2024-08-08",
+    "dueDate": "2024-08-22",
+    "vendorName": "Riverbend Labels Inc.",
+    "vendorEmail": "accounts@riverbend-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Corrugated mailers",
+        "quantity": 4,
+        "unitPrice": 17,
+        "amount": 68
+      },
+      {
+        "description": "Void fill bags",
+        "quantity": 3,
+        "unitPrice": 5.5,
+        "amount": 16.5
+      }
+    ],
+    "subtotal": 84.5,
+    "tax": 6.76,
+    "total": 91.26
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "order-email-20",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10020 for Mira Chen (mira.chen@northwind-demo.example)\nordered on 21/09/2024 ship -> 320 Pine Ave #20 Austin TX 78700\n\nSKU-BAG-03 Canvas Tote Navy qty:2 price 24 dollars\nand also SKU-TEE-41 / Organic Tee White quantity 3\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10020",
+    "orderDate": "2024-09-21",
+    "customerName": "Mira Chen",
+    "customerEmail": "mira.chen@northwind-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 2,
+        "unitPrice": 24
+      },
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 3,
+        "unitPrice": 22
+      }
+    ]
+  }
+}

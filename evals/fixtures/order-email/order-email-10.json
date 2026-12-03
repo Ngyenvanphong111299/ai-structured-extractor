@@ -1,0 +1,27 @@
+{
+  "id": "order-email-10",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Mira Chen\nEmail: mira.chen@northwind-demo.example\nPO number PO-10010\nDated 11/11/2024\nDeliver to 210 Harbor Rd, Seattle WA\n\nItems:\n* SKU-TEE-41 Organic Tee White x2 @ 22\n* SKU-WOOL-22 Merino Crew Socks x2 @ 6.5\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10010",
+    "orderDate": "2024-11-11",
+    "customerName": "Mira Chen",
+    "customerEmail": "mira.chen@northwind-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 2,
+        "unitPrice": 22
+      },
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 2,
+        "unitPrice": 6.5
+      }
+    ]
+  }
+}

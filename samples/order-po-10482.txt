@@ -1,0 +1,14 @@
+Subject: PO-10482 — rush reorder
+
+Hi team,
+
+Customer: Mira Chen <mira.chen@northwind-demo.example>
+Order date: 03/15/2024
+Ship to: 188 Harbor Ave, Suite 4, Seattle, WA 98101
+
+Please fulfill:
+- SKU-WOOL-22 | Merino Crew Socks | qty 24 | $6.50
+- SKU-CAP-09 | Trail Cap Olive | qty 12 | $18.00
+
+Currency: USD
+Notes: Deliver before March 22 if possible.
