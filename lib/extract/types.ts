@@ -1,6 +1,7 @@
 import type { SchemaId, ExtractedData } from "@/lib/schemas";
 
-export type ExtractMode = "mock" | "gemini" | "auto";
+export type ExtractMode = "mock" | "gemini" | "minimax" | "auto";
+export type ResolvedMode = "mock" | "gemini" | "minimax";
 
 export interface FieldFix {
   path: string;
@@ -15,10 +16,16 @@ export interface RetryAttempt {
   fixed: boolean;
 }
 
+export interface TokenUsage {
+  promptTokens?: number;
+  completionTokens?: number;
+  totalTokens?: number;
+}
+
 export interface ExtractResult {
   ok: boolean;
   schemaId: SchemaId;
-  mode: "mock" | "gemini";
+  mode: ResolvedMode;
   model?: string;
   data: ExtractedData | null;
   validationErrors: string[];
@@ -26,6 +33,7 @@ export interface ExtractResult {
   fieldFixes: FieldFix[];
   rawModelOutput?: unknown;
   durationMs: number;
+  usage?: TokenUsage;
 }
 
 export interface ExtractOptions {

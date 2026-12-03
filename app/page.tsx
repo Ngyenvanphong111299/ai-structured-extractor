@@ -43,7 +43,9 @@ SKU-MUG-12,"Stoneware Mug 12oz","$14.99",USD,140,Kitchen,Harborware,"ceramic;dis
 
 export default function HomePage() {
   const [schemaId, setSchemaId] = useState<SchemaId>("order-email");
-  const [mode, setMode] = useState<"auto" | "mock" | "gemini">("auto");
+  const [mode, setMode] = useState<"auto" | "mock" | "minimax" | "gemini">(
+    "auto",
+  );
   const [text, setText] = useState(EXAMPLES["order-email"]);
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
@@ -120,12 +122,15 @@ export default function HomePage() {
                 id="mode"
                 value={mode}
                 onChange={(e) =>
-                  setMode(e.target.value as "auto" | "mock" | "gemini")
+                  setMode(
+                    e.target.value as "auto" | "mock" | "minimax" | "gemini",
+                  )
                 }
               >
-                <option value="auto">Auto (Gemini if key set)</option>
+                <option value="auto">Auto (MiniMax if key set)</option>
                 <option value="mock">Mock (offline / regex)</option>
-                <option value="gemini">Gemini (requires API key)</option>
+                <option value="minimax">MiniMax (requires API key)</option>
+                <option value="gemini">Gemini (optional alternate)</option>
               </select>
             </div>
           </div>
@@ -244,8 +249,8 @@ export default function HomePage() {
 
       <p className="footer">
         Offline mock mode needs no API key. Set{" "}
-        <code>GEMINI_API_KEY</code> for LLM extraction with schema-retry.
-        MIT licensed.
+        <code>MINIMAX_API_KEY</code> for MiniMax extraction with schema-retry
+        (optional <code>GEMINI_API_KEY</code>). MIT licensed.
       </p>
     </main>
   );

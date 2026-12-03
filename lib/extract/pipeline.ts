@@ -6,12 +6,20 @@ import {
   getGeminiModelName,
   isGeminiAvailable,
 } from "./gemini";
+import {
+  minimaxExtract,
+  getMinimaxModelName,
+  isMinimaxAvailable,
+  assertMinimaxConfigured,
+} from "./minimax";
 import { postProcess } from "./postprocess";
 import type {
   ExtractMode,
   ExtractOptions,
   ExtractResult,
+  ResolvedMode,
   RetryAttempt,
+  TokenUsage,
 } from "./types";
 
 export async function extractStructured(
@@ -26,15 +34,53 @@ export async function extractStructured(
     return runMock(schemaId, options.text, started);
   }
 
-  return runGemini(schemaId, options.text, maxRetries, started);
+  if (resolvedMode === "minimax") {
+    assertMinimaxConfigured();
+    return runLlm({
+      schemaId,
+      text: options.text,
+      maxRetries,
+      started,
+      mode: "minimax",
+      modelName: getMinimaxModelName(),
+      call: async (feedback) => {
+        const r = await minimaxExtract(schemaId, options.text, feedback);
+        return { data: r.data, usage: r.usage, model: r.model };
+      },
+    });
+  }
+
+  return runLlm({
+    schemaId,
+    text: options.text,
+    maxRetries,
+    started,
+    mode: "gemini",
+    modelName: getGeminiModelName(),
+    call: async (feedback) => {
+      const data = await geminiExtract(schemaId, options.text, feedback);
+      return { data, model: getGeminiModelName() };
+    },
+  });
 }
 
-function resolveMode(mode?: ExtractMode): "mock" | "gemini" {
+/**
+ * Mode resolution:
+ * - explicit mock|gemini|minimax wins
+ * - auto / unset: MiniMax if key set, else Gemini if key set, else mock
+ */
+export function resolveMode(mode?: ExtractMode): ResolvedMode {
   const envMode = (process.env.EXTRACT_MODE || "auto").toLowerCase() as ExtractMode;
   const effective = mode ?? envMode;
+
   if (effective === "mock") return "mock";
   if (effective === "gemini") return "gemini";
-  return isGeminiAvailable() ? "gemini" : "mock";
+  if (effective === "minimax") return "minimax";
+
+  // auto
+  if (isMinimaxAvailable()) return "minimax";
+  if (isGeminiAvailable()) return "gemini";
+  return "mock";
 }
 
 function runMock(
@@ -76,25 +122,36 @@ function runMock(
   };
 }
 
-async function runGemini(
-  schemaId: SchemaId,
-  text: string,
-  maxRetries: number,
-  started: number,
-): Promise<ExtractResult> {
-  const schema = getSchema(schemaId);
+async function runLlm(args: {
+  schemaId: SchemaId;
+  text: string;
+  maxRetries: number;
+  started: number;
+  mode: "gemini" | "minimax";
+  modelName: string;
+  call: (feedback?: string) => Promise<{
+    data: unknown;
+    usage?: TokenUsage;
+    model?: string;
+  }>;
+}): Promise<ExtractResult> {
+  const schema = getSchema(args.schemaId);
   const retries: RetryAttempt[] = [];
   let feedback: string | undefined;
   let lastRaw: unknown;
   let lastFixes = [] as ReturnType<typeof postProcess>["fixes"];
   let lastErrors: string[] = [];
+  let usageSum: TokenUsage = {};
+  let modelUsed = args.modelName;
 
-  // attempt 0 = first call; then up to maxRetries retries
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+  for (let attempt = 0; attempt <= args.maxRetries; attempt++) {
     try {
-      const raw = await geminiExtract(schemaId, text, feedback);
-      lastRaw = raw;
-      const { data: processed, fixes } = postProcess(schemaId, raw);
+      const result = await args.call(feedback);
+      lastRaw = result.data;
+      if (result.model) modelUsed = result.model;
+      if (result.usage) usageSum = addUsage(usageSum, result.usage);
+
+      const { data: processed, fixes } = postProcess(args.schemaId, result.data);
       lastFixes = fixes;
       const parsed = schema.safeParse(processed);
 
@@ -108,15 +165,16 @@ async function runGemini(
         }
         return {
           ok: true,
-          schemaId,
-          mode: "gemini",
-          model: getGeminiModelName(),
+          schemaId: args.schemaId,
+          mode: args.mode,
+          model: modelUsed,
           data: parsed.data,
           validationErrors: [],
           retries,
           fieldFixes: fixes,
-          rawModelOutput: raw,
-          durationMs: Date.now() - started,
+          rawModelOutput: result.data,
+          durationMs: Date.now() - args.started,
+          usage: hasUsage(usageSum) ? usageSum : undefined,
         };
       }
 
@@ -143,16 +201,35 @@ async function runGemini(
 
   return {
     ok: false,
-    schemaId,
-    mode: "gemini",
-    model: getGeminiModelName(),
+    schemaId: args.schemaId,
+    mode: args.mode,
+    model: modelUsed,
     data: null,
     validationErrors: lastErrors,
     retries,
     fieldFixes: lastFixes,
     rawModelOutput: lastRaw,
-    durationMs: Date.now() - started,
+    durationMs: Date.now() - args.started,
+    usage: hasUsage(usageSum) ? usageSum : undefined,
   };
 }
 
-export { resolveMode };
+function addUsage(a: TokenUsage, b: TokenUsage): TokenUsage {
+  const promptTokens = (a.promptTokens ?? 0) + (b.promptTokens ?? 0);
+  const completionTokens =
+    (a.completionTokens ?? 0) + (b.completionTokens ?? 0);
+  const totalTokens = (a.totalTokens ?? 0) + (b.totalTokens ?? 0);
+  return {
+    promptTokens: promptTokens > 0 ? promptTokens : undefined,
+    completionTokens: completionTokens > 0 ? completionTokens : undefined,
+    totalTokens: totalTokens > 0 ? totalTokens : undefined,
+  };
+}
+
+function hasUsage(u: TokenUsage): boolean {
+  return (
+    u.promptTokens != null ||
+    u.completionTokens != null ||
+    u.totalTokens != null
+  );
+}

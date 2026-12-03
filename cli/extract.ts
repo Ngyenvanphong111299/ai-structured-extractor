@@ -16,7 +16,7 @@ interface Args {
   input: string;
   out: string;
   schema: SchemaId | "auto";
-  mode: "auto" | "mock" | "gemini";
+  mode: "auto" | "mock" | "minimax" | "gemini";
 }
 
 async function main() {
@@ -110,7 +110,7 @@ function parseArgs(argv: string[]): Args {
       args.schema = next as Args["schema"];
       i++;
     } else if (a === "--mode" && next) {
-      if (!["auto", "mock", "gemini"].includes(next)) {
+      if (!["auto", "mock", "minimax", "gemini"].includes(next)) {
         throw new Error(`Invalid mode: ${next}`);
       }
       args.mode = next as Args["mode"];
@@ -135,7 +135,7 @@ Options:
   --input <dir>     Folder of .txt / .csv / .pdf files (required)
   --out <dir>       Output folder (default: ./output)
   --schema <id>     order-email | invoice | product-row | auto
-  --mode <mode>     auto | mock | gemini
+  --mode <mode>     auto | mock | minimax | gemini
 `);
 }
 
