@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "eval": "tsx evals/run.ts",
-    "eval:offline": "EXTRACT_MODE=mock tsx evals/run.ts",
+    "eval:offline": "tsx evals/run.ts --mode mock",
+    "eval:minimax": "tsx evals/run.ts --mode minimax",
+    "eval:compare": "tsx evals/run.ts --mode compare",
     "cli": "tsx cli/extract.ts",
     "ci": "npm run lint && npm run typecheck && npm run test && npm run eval:offline"
   },

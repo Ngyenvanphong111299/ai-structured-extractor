@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-03T06:00:37.080Z",
+  "mode": "mock",
+  "model": null,
+  "provider": null,
+  "fixtureCount": 60,
+  "mock": {
+    "n": 60,
+    "exactMatchRate": 0.8,
+    "fieldAccuracy": 0.9148148148148149,
+    "retryRate": 0,
+    "validationOkRate": 1,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 1,
+      "mean": 0
+    },
+    "tokenUsage": null,
+    "bySchema": {
+      "invoice": {
+        "n": 20,
+        "exactMatchRate": 1,
+        "fieldAccuracy": 1,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "order-email": {
+        "n": 20,
+        "exactMatchRate": 0.7,
+        "fieldAccuracy": 0.7923076923076923,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "product-row": {
+        "n": 20,
+        "exactMatchRate": 0.7,
+        "fieldAccuracy": 0.9210526315789473,
+        "retryRate": 0,
+        "validationOkRate": 1
+      }
+    }
+  },
+  "llm": null,
+  "sampleFailure": {
+    "id": "order-email-15",
+    "schemaId": "order-email",
+    "missing": [
+      "lineItems.0.unitPrice",
+      "lineItems.1.sku",
+      "lineItems.1.name",
+      "lineItems.1.quantity",
+      "lineItems.1.unitPrice"
+    ],
+    "mismatched": [
+      "customerName",
+      "lineItems.0.sku",
+      "lineItems.0.name",
+      "lineItems.0.quantity"
+    ]
+  }
+}

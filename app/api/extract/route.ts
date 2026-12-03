@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
 
     let schemaId: string | null = null;
     let text = "";
-    let mode: "mock" | "gemini" | "auto" | undefined;
+    let mode: "mock" | "minimax" | "gemini" | "auto" | undefined;
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();
