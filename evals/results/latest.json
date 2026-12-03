@@ -1,0 +1,91 @@
+{
+  "generatedAt": "2026-12-03T06:05:10.206Z",
+  "mode": "mock+minimax",
+  "model": "MiniMax-M3.1-Flash",
+  "provider": "minimax",
+  "fixtureCount": 60,
+  "mock": {
+    "n": 60,
+    "exactMatchRate": 0.8,
+    "fieldAccuracy": 0.9148148148148149,
+    "retryRate": 0,
+    "validationOkRate": 1,
+    "latencyMs": {
+      "p50": 0,
+      "p95": 1,
+      "mean": 0
+    },
+    "tokenUsage": null,
+    "bySchema": {
+      "invoice": {
+        "n": 20,
+        "exactMatchRate": 1,
+        "fieldAccuracy": 1,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "order-email": {
+        "n": 20,
+        "exactMatchRate": 0.7,
+        "fieldAccuracy": 0.7923076923076923,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "product-row": {
+        "n": 20,
+        "exactMatchRate": 0.7,
+        "fieldAccuracy": 0.9210526315789473,
+        "retryRate": 0,
+        "validationOkRate": 1
+      }
+    }
+  },
+  "llm": {
+    "n": 60,
+    "exactMatchRate": 0.8666666666666667,
+    "fieldAccuracy": 0.9691358024691358,
+    "retryRate": 0.03333333333333333,
+    "validationOkRate": 0.9666666666666667,
+    "latencyMs": {
+      "p50": 2115,
+      "p95": 8201,
+      "mean": 2790
+    },
+    "tokenUsage": {
+      "promptTokens": 38344,
+      "completionTokens": 7903,
+      "totalTokens": 46247
+    },
+    "bySchema": {
+      "invoice": {
+        "n": 20,
+        "exactMatchRate": 1,
+        "fieldAccuracy": 1,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "order-email": {
+        "n": 20,
+        "exactMatchRate": 0.7,
+        "fieldAccuracy": 0.9769230769230769,
+        "retryRate": 0,
+        "validationOkRate": 1
+      },
+      "product-row": {
+        "n": 20,
+        "exactMatchRate": 0.9,
+        "fieldAccuracy": 0.9,
+        "retryRate": 0.1,
+        "validationOkRate": 0.9
+      }
+    }
+  },
+  "sampleFailure": {
+    "id": "order-email-15",
+    "schemaId": "order-email",
+    "missing": [
+      "lineItems.1.unitPrice"
+    ],
+    "mismatched": []
+  }
+}

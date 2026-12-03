@@ -142,14 +142,31 @@ Vercel-ready (`app/` router, Node runtime for PDF parsing). Set `MINIMAX_API_KEY
 | order-email | 20 | 70.0% | 79.2% |
 | product-row | 20 | 70.0% | 92.1% |
 
-### MiniMax results: pending measured run
+### MiniMax (measured) vs mock
 
-> **Placeholder — no MiniMax numbers have been measured in this environment** (no `MINIMAX_API_KEY` available to the agent).  
-> After you run `MINIMAX_API_KEY=… npm run eval:minimax`, paste the generated table from `evals/results/latest.md` / `comparison-mock-minimax.md` here. Do not invent values.
+> Produced by `MINIMAX_API_KEY=… npm run eval:minimax` on **2026-12-03** (13:02–13:05 Asia/Saigon).  
+> Model: **MiniMax-M3.1-Flash** · endpoint: `https://api.minimax.io/v1` · fixtures: **60**.  
+> Source: `evals/results/2026-12-03-minimax.md` / `comparison-mock-minimax.md`.
 
-| Mode | Exact match | Field accuracy | Validation OK | Retry rate | Latency p50 | Latency p95 | Tokens |
+| Mode | Exact match | Field accuracy | Validation OK | Retry rate | Latency p50 | Latency p95 | Tokens (total) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| MiniMax | *pending measured run* | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* |
+| Mock | 80.0% | 91.5% | 100.0% | 0.0% | 0ms | 1ms | — |
+| MiniMax | 86.7% | 96.9% | 96.7% | 3.3% | 2115ms | 8201ms | 46,247 |
+
+Token usage (MiniMax): prompt=38,344 · completion=7,903 · total=46,247.
+
+#### Field accuracy by schema (MiniMax)
+
+| Schema | n | Exact match | Field accuracy |
+| --- | ---: | ---: | ---: |
+| invoice | 20 | 100.0% | 100.0% |
+| order-email | 20 | 70.0% | 97.7% |
+| product-row | 20 | 90.0% | 90.0% |
+
+#### Caveats (honest)
+
+- **HTTP 429, not model errors:** `product-row-03` and `product-row-04` failed validation because the API plan returned rate-limit (HTTP 429). That pulls product-row / overall validation OK and exact match down; re-running those two cases with headroom should raise the scores.
+- **Real model weakness:** `order-email-15` … `order-email-20` miss `lineItems.1.unitPrice` (sample failure in the report). Field accuracy is high (97.7%) but exact match stays at 70.0% for order-email — prompting / post-process for multi-line unit prices is a clear next step.
 
 ### Sample failure and fix (mock)
 
@@ -157,7 +174,7 @@ Vercel-ready (`app/` router, Node runtime for PDF parsing). Set `MINIMAX_API_KEY
 
 **Fix:** `cleanPartyName()` in `lib/extract/mock.ts` strips emails / parentheticals and keeps `vendorEmail` separate. Invoice exact-match moved **40.0% → 100.0%** on the same 20 invoice fixtures (re-measured 2026-12-03, mock mode).
 
-**Still failing (intentional LLM territory):** case `order-email-15` — free-form prose with weak line-item structure. MiniMax + schema-retry is the intended path when `MINIMAX_API_KEY` is set.
+**Still failing on MiniMax (next step):** `order-email-15`…`20` — missing `lineItems.1.unitPrice` on free-form multi-line orders (see caveats above).
 
 ## Project layout
 

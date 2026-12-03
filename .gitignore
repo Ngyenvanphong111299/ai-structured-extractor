@@ -40,11 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# eval output (keep fixtures; commit latest.md snapshot for README reference)
-evals/results/*.json
+# eval output — keep measured reports; ignore resume checkpoints only
 evals/results/checkpoint-*.json
 !evals/results/.gitkeep
-!evals/results/latest.md
 
 # cli output
 /output/
