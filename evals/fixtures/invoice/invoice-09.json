@@ -1,0 +1,33 @@
+{
+  "id": "invoice-09",
+  "schemaId": "invoice",
+  "difficulty": "medium",
+  "input": "Invoice No. INV-7009\nVendor: Lumen Packaging LLC (ar@lumen-pack-demo.example)\nIssued: 10/10/2024\nPayment due: 2024-10-24\nBill to Harbor Goods LLC\nUSD\n\n- Corrugated mailers x2 @ 19.00 = 39.11\n- Void fill bags x2 @ 7.50 = 15.00\n\nSub-total 53.00\nVAT 4.24\nGrand total 57.24\n",
+  "expected": {
+    "invoiceNumber": "INV-7009",
+    "invoiceDate": "2024-10-10",
+    "dueDate": "2024-10-24",
+    "vendorName": "Lumen Packaging LLC",
+    "vendorEmail": "ar@lumen-pack-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Corrugated mailers",
+        "quantity": 2,
+        "unitPrice": 19,
+        "amount": 38
+      },
+      {
+        "description": "Void fill bags",
+        "quantity": 2,
+        "unitPrice": 7.5,
+        "amount": 15
+      }
+    ],
+    "subtotal": 53,
+    "tax": 4.24,
+    "total": 57.24
+  },
+  "notes": "Input has intentional wrong line amount; post-process should recompute."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "product-row-03",
+  "schemaId": "product-row",
+  "difficulty": "easy",
+  "input": "sku,title,price,currency,stock,category,brand,tags,active\nSKU-CND-05,Soy Candle Cedar,14.49,USD,29,Home,Northwick,\"new\",true\n",
+  "expected": {
+    "sku": "SKU-CND-05",
+    "title": "Soy Candle Cedar",
+    "price": 14.49,
+    "currency": "USD",
+    "stock": 29,
+    "category": "Home",
+    "brand": "Northwick",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

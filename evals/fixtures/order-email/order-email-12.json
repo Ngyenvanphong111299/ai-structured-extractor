@@ -1,0 +1,27 @@
+{
+  "id": "order-email-12",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Asha Patel\nEmail: asha.p@lumen-retail-demo.example\nPO number PO-10012\nDated 01/13/2024\nDeliver to 212 Harbor Rd, Seattle WA\n\nItems:\n* SKU-WOOL-22 Merino Crew Socks x4 @ 6.5\n* SKU-BAG-03 Canvas Tote Navy x1 @ 24\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10012",
+    "orderDate": "2024-01-13",
+    "customerName": "Asha Patel",
+    "customerEmail": "asha.p@lumen-retail-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 4,
+        "unitPrice": 6.5
+      },
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 1,
+        "unitPrice": 24
+      }
+    ]
+  }
+}

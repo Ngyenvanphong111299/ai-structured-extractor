@@ -1,0 +1,27 @@
+{
+  "id": "order-email-06",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10006\n\nCustomer: Jonah Blake <j.blake@harbor-goods-demo.example>\nOrder date: 2024-07-07\nShip to: 106 Demo Street, Suite 6, Portland, OR 97206\nCurrency: USD\n\n- SKU-WOOL-22 | Merino Crew Socks | qty 3 | $6.50\n- SKU-BAG-03 | Canvas Tote Navy | qty 1 | $24.00\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10006",
+    "orderDate": "2024-07-07",
+    "customerName": "Jonah Blake",
+    "customerEmail": "j.blake@harbor-goods-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 3,
+        "unitPrice": 6.5
+      },
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 1,
+        "unitPrice": 24
+      }
+    ]
+  }
+}

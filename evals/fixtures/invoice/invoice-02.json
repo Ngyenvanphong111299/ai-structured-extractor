@@ -1,0 +1,32 @@
+{
+  "id": "invoice-02",
+  "schemaId": "invoice",
+  "difficulty": "easy",
+  "input": "INVOICE INV-7002\nFrom: North Peak Materials\nVendor email: invoices@northpeak-demo.example\nBill to: Harbor Goods LLC\nInvoice date: 2024-03-03\nDue date: 2024-03-17\nCurrency: USD\n\nDescription | Qty | Unit | Amount\nWarehouse labels | 3 | 12.00 | 36.00\nPacking tape (case) | 4 | 7.50 | 30.00\n\nSubtotal: $66.00\nTax: $5.28\nTotal due: $71.28\n",
+  "expected": {
+    "invoiceNumber": "INV-7002",
+    "invoiceDate": "2024-03-03",
+    "dueDate": "2024-03-17",
+    "vendorName": "North Peak Materials",
+    "vendorEmail": "invoices@northpeak-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Warehouse labels",
+        "quantity": 3,
+        "unitPrice": 12,
+        "amount": 36
+      },
+      {
+        "description": "Packing tape (case)",
+        "quantity": 4,
+        "unitPrice": 7.5,
+        "amount": 30
+      }
+    ],
+    "subtotal": 66,
+    "tax": 5.28,
+    "total": 71.28
+  }
+}

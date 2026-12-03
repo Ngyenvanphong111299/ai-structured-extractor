@@ -1,0 +1,27 @@
+{
+  "id": "order-email-16",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10016 for Jonah Blake (j.blake@harbor-goods-demo.example)\nordered on 17/05/2024 ship -> 316 Pine Ave #16 Austin TX 78706\n\nSKU-TEE-41 Organic Tee White qty:3 price 22 dollars\nand also SKU-WOOL-22 / Merino Crew Socks quantity 2\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10016",
+    "orderDate": "2024-05-17",
+    "customerName": "Jonah Blake",
+    "customerEmail": "j.blake@harbor-goods-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 3,
+        "unitPrice": 22
+      },
+      {
+        "sku": "SKU-WOOL-22",
+        "name": "Merino Crew Socks",
+        "quantity": 2,
+        "unitPrice": 6.5
+      }
+    ]
+  }
+}

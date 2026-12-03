@@ -1,0 +1,27 @@
+{
+  "id": "order-email-03",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10003\n\nCustomer: Theo Nguyen <theo.n@cascade-shop-demo.example>\nOrder date: 2024-04-04\nShip to: 103 Demo Street, Suite 3, Portland, OR 97203\nCurrency: USD\n\n- SKU-MUG-12 | Stoneware Mug 12oz | qty 5 | $14.99\n- SKU-BOT-07 | Steel Bottle 750ml | qty 1 | $29.50\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10003",
+    "orderDate": "2024-04-04",
+    "customerName": "Theo Nguyen",
+    "customerEmail": "theo.n@cascade-shop-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 5,
+        "unitPrice": 14.99
+      },
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 1,
+        "unitPrice": 29.5
+      }
+    ]
+  }
+}

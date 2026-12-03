@@ -1,0 +1,27 @@
+{
+  "id": "order-email-09",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Elena Rossi\nEmail: elena.r@pine-market-demo.example\nPO number PO-10009\nDated 10/10/2024\nDeliver to 209 Harbor Rd, Seattle WA\n\nItems:\n* SKU-MUG-12 Stoneware Mug 12oz x6 @ 14.99\n* SKU-BOT-07 Steel Bottle 750ml x1 @ 29.5\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10009",
+    "orderDate": "2024-10-10",
+    "customerName": "Elena Rossi",
+    "customerEmail": "elena.r@pine-market-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 6,
+        "unitPrice": 14.99
+      },
+      {
+        "sku": "SKU-BOT-07",
+        "name": "Steel Bottle 750ml",
+        "quantity": 1,
+        "unitPrice": 29.5
+      }
+    ]
+  }
+}

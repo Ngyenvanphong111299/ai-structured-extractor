@@ -1,0 +1,27 @@
+{
+  "id": "order-email-08",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10008\n\nCustomer: Theo Nguyen <theo.n@cascade-shop-demo.example>\nOrder date: 2024-09-09\nShip to: 108 Demo Street, Suite 8, Portland, OR 97208\nCurrency: USD\n\n- SKU-BAG-03 | Canvas Tote Navy | qty 5 | $24.00\n- SKU-TEE-41 | Organic Tee White | qty 3 | $22.00\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10008",
+    "orderDate": "2024-09-09",
+    "customerName": "Theo Nguyen",
+    "customerEmail": "theo.n@cascade-shop-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 5,
+        "unitPrice": 24
+      },
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 3,
+        "unitPrice": 22
+      }
+    ]
+  }
+}

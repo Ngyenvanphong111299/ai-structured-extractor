@@ -1,0 +1,27 @@
+{
+  "id": "order-email-07",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10007\n\nCustomer: Asha Patel <asha.p@lumen-retail-demo.example>\nOrder date: 2024-08-08\nShip to: 107 Demo Street, Suite 7, Portland, OR 97207\nCurrency: USD\n\n- SKU-CAP-09 | Trail Cap Olive | qty 4 | $18.00\n- SKU-MUG-12 | Stoneware Mug 12oz | qty 2 | $14.99\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10007",
+    "orderDate": "2024-08-08",
+    "customerName": "Asha Patel",
+    "customerEmail": "asha.p@lumen-retail-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 4,
+        "unitPrice": 18
+      },
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 2,
+        "unitPrice": 14.99
+      }
+    ]
+  }
+}

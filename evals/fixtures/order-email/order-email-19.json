@@ -1,0 +1,27 @@
+{
+  "id": "order-email-19",
+  "schemaId": "order-email",
+  "difficulty": "hard",
+  "input": "fwd: reorder??\n\nhey can you process PO-10019 for Elena Rossi (elena.r@pine-market-demo.example)\nordered on 20/08/2024 ship -> 319 Pine Ave #19 Austin TX 78709\n\nSKU-CAP-09 Trail Cap Olive qty:6 price 18 dollars\nand also SKU-MUG-12 / Stoneware Mug 12oz quantity 2\n\nthx\n",
+  "expected": {
+    "orderId": "PO-10019",
+    "orderDate": "2024-08-20",
+    "customerName": "Elena Rossi",
+    "customerEmail": "elena.r@pine-market-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 6,
+        "unitPrice": 18
+      },
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 2,
+        "unitPrice": 14.99
+      }
+    ]
+  }
+}

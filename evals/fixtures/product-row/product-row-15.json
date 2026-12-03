@@ -1,0 +1,19 @@
+{
+  "id": "product-row-15",
+  "schemaId": "product-row",
+  "difficulty": "hard",
+  "input": "sku: SKU-MUG-12\ntitle: Stoneware Mug 12oz\nprice: 32.49 EUR\nstock: 65\ncategory: Kitchen\nbrand: Harborware\ntags: new\nactive: active\n",
+  "expected": {
+    "sku": "SKU-MUG-12",
+    "title": "Stoneware Mug 12oz",
+    "price": 32.49,
+    "currency": "EUR",
+    "stock": 65,
+    "category": "Kitchen",
+    "brand": "Harborware",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

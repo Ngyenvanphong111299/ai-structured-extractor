@@ -1,0 +1,19 @@
+{
+  "id": "product-row-07",
+  "schemaId": "product-row",
+  "difficulty": "easy",
+  "input": "sku,title,price,currency,stock,category,brand,tags,active\nSKU-NTB-18,Notebook Softcover A5,20.49,USD,41,Stationery,Pine Press,\"new\",true\n",
+  "expected": {
+    "sku": "SKU-NTB-18",
+    "title": "Notebook Softcover A5",
+    "price": 20.49,
+    "currency": "USD",
+    "stock": 41,
+    "category": "Stationery",
+    "brand": "Pine Press",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

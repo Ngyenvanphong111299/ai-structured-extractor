@@ -1,0 +1,19 @@
+{
+  "id": "product-row-17",
+  "schemaId": "product-row",
+  "difficulty": "hard",
+  "input": "sku: SKU-NTB-18\ntitle: Notebook Softcover A5\nprice: $35.49 USD\nstock: 71\ncategory: Stationery\nbrand: Pine Press\ntags: new\nactive: active\n",
+  "expected": {
+    "sku": "SKU-NTB-18",
+    "title": "Notebook Softcover A5",
+    "price": 35.49,
+    "currency": "USD",
+    "stock": 71,
+    "category": "Stationery",
+    "brand": "Pine Press",
+    "tags": [
+      "new"
+    ],
+    "active": true
+  }
+}

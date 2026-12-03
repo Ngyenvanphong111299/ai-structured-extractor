@@ -1,0 +1,27 @@
+{
+  "id": "order-email-02",
+  "schemaId": "order-email",
+  "difficulty": "easy",
+  "input": "Subject: PO-10002\n\nCustomer: Asha Patel <asha.p@lumen-retail-demo.example>\nOrder date: 2024-03-03\nShip to: 102 Demo Street, Suite 2, Portland, OR 97202\nCurrency: USD\n\n- SKU-BAG-03 | Canvas Tote Navy | qty 4 | $24.00\n- SKU-TEE-41 | Organic Tee White | qty 3 | $22.00\n\nNotes: Please confirm stock.\n",
+  "expected": {
+    "orderId": "PO-10002",
+    "orderDate": "2024-03-03",
+    "customerName": "Asha Patel",
+    "customerEmail": "asha.p@lumen-retail-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-BAG-03",
+        "name": "Canvas Tote Navy",
+        "quantity": 4,
+        "unitPrice": 24
+      },
+      {
+        "sku": "SKU-TEE-41",
+        "name": "Organic Tee White",
+        "quantity": 3,
+        "unitPrice": 22
+      }
+    ]
+  }
+}

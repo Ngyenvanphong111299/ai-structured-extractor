@@ -1,0 +1,27 @@
+{
+  "id": "order-email-13",
+  "schemaId": "order-email",
+  "difficulty": "medium",
+  "input": "Hi team,\n\nFrom: Theo Nguyen\nEmail: theo.n@cascade-shop-demo.example\nPO number PO-10013\nDated 02/14/2024\nDeliver to 213 Harbor Rd, Seattle WA\n\nItems:\n* SKU-CAP-09 Trail Cap Olive x5 @ 18\n* SKU-MUG-12 Stoneware Mug 12oz x2 @ 14.99\n\nUSD please. Notes: leave at front desk.\n",
+  "expected": {
+    "orderId": "PO-10013",
+    "orderDate": "2024-02-14",
+    "customerName": "Theo Nguyen",
+    "customerEmail": "theo.n@cascade-shop-demo.example",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "sku": "SKU-CAP-09",
+        "name": "Trail Cap Olive",
+        "quantity": 5,
+        "unitPrice": 18
+      },
+      {
+        "sku": "SKU-MUG-12",
+        "name": "Stoneware Mug 12oz",
+        "quantity": 2,
+        "unitPrice": 14.99
+      }
+    ]
+  }
+}

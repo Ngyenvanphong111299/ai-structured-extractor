@@ -1,0 +1,33 @@
+{
+  "id": "invoice-14",
+  "schemaId": "invoice",
+  "difficulty": "medium",
+  "input": "Invoice No. INV-7014\nVendor: North Peak Materials (invoices@northpeak-demo.example)\nIssued: 03/15/2024\nPayment due: 2024-03-28\nBill to Harbor Goods LLC\nUSD\n\n- Warehouse labels x3 @ 24.00 = 73.11\n- Packing tape (case) x4 @ 5.50 = 22.00\n\nSub-total 94.00\nVAT 7.52\nGrand total 101.52\n",
+  "expected": {
+    "invoiceNumber": "INV-7014",
+    "invoiceDate": "2024-03-15",
+    "dueDate": "2024-03-28",
+    "vendorName": "North Peak Materials",
+    "vendorEmail": "invoices@northpeak-demo.example",
+    "billTo": "Harbor Goods LLC",
+    "currency": "USD",
+    "lineItems": [
+      {
+        "description": "Warehouse labels",
+        "quantity": 3,
+        "unitPrice": 24,
+        "amount": 72
+      },
+      {
+        "description": "Packing tape (case)",
+        "quantity": 4,
+        "unitPrice": 5.5,
+        "amount": 22
+      }
+    ],
+    "subtotal": 94,
+    "tax": 7.52,
+    "total": 101.52
+  },
+  "notes": "Input has intentional wrong line amount; post-process should recompute."
+}
